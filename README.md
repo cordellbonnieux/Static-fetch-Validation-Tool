@@ -24,10 +24,10 @@ After activation, use `python` instead of `.venv/bin/python` in the commands bel
 
 ## Interactive usage
 
-Run `checkCORS.py` with the directory containing the JavaScript or TypeScript project:
+Run `sfvt.py` with the directory containing the JavaScript or TypeScript project:
 
 ```bash
-.venv/bin/python checkCORS.py PATH_TO_PROJECT
+.venv/bin/python sfvt.py PATH_TO_PROJECT
 ```
 
 The tool first asks for the application's page URL. It then scans the project and, for each `fetch()` call:
@@ -42,7 +42,7 @@ To skip a call, enter an empty response when prompted.
 The page URL can also be supplied on the command line:
 
 ```bash
-.venv/bin/python checkCORS.py testbed/app \
+.venv/bin/python sfvt.py testbed/app \
   --page-url http://localhost:8000
 ```
 
@@ -72,7 +72,7 @@ Every checked fetch prints a `CORS outcome` and includes the same classification
 To inspect and execute one fetch call, provide both its source file and line number:
 
 ```bash
-.venv/bin/python checkCORS.py testbed/app \
+.venv/bin/python sfvt.py testbed/app \
   --file app.js \
   --line 4 \
   --page-url http://localhost:8000
@@ -81,7 +81,7 @@ To inspect and execute one fetch call, provide both its source file and line num
 Use `--url` if the static analyzer cannot resolve the endpoint:
 
 ```bash
-.venv/bin/python checkCORS.py testbed/app \
+.venv/bin/python sfvt.py testbed/app \
   --file app.js \
   --line 4 \
   --page-url http://localhost:8000 \
@@ -91,7 +91,7 @@ Use `--url` if the static analyzer cannot resolve the endpoint:
 For a call with fetch options, save the options in a JSON file and pass it with `--options-file`:
 
 ```bash
-.venv/bin/python checkCORS.py testbed/app \
+.venv/bin/python sfvt.py testbed/app \
   --file app.js \
   --line 10 \
   --page-url http://localhost:8000 \
@@ -109,7 +109,7 @@ The options file must contain a JSON object, for example `options.json`:
 Add `--out` to either mode to also save the JSON report to a file:
 
 ```bash
-.venv/bin/python checkCORS.py testbed/app \
+.venv/bin/python sfvt.py testbed/app \
   --page-url http://localhost:8000 \
   --out report.json
 ```
@@ -125,7 +125,7 @@ Start the bundled test servers in one terminal:
 Then run the tool in another terminal:
 
 ```bash
-.venv/bin/python checkCORS.py testbed/app \
+.venv/bin/python sfvt.py testbed/app \
   --page-url http://localhost:8000
 ```
 
