@@ -1,4 +1,4 @@
-# Static fetch CORS Validation Tool
+# Static fetch Validation Tool
 ## Cordell Bonnieux, Paul Atwal, Aidan de Vaal
 
 # Description
