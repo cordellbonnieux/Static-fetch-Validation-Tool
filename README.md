@@ -4,11 +4,11 @@
 
 # Description
 
-This project gives client-side developers a way to statically verify `fetch()` calls by analyzing CORS (Cross-Origin Resource Sharing) responses. CORS errors in client-side JS/TS applications are often ambiguous: they can affect the DOM in unexpected ways or produce vague, hard-to-diagnose console errors. To resolve this, the tool takes a source directory or file, statically identifies every `fetch()` call, and produces a report of CORS failures (valid calls are omitted). Each invalid response is classified into one of seven categories, described in CORS_outcomes.pdf.
+This project gives client-side developers a way to statically verify `fetch()` calls by analyzing CORS (Cross-Origin Resource Sharing) responses. CORS errors in client-side JS/TS applications can be hard to diagnose because of how limited the information received by the application code is. This tool seeks to address this issue. It parses a source directory or file for every `fetch()` call and outputs a report of CORS failures. Each failure is classified by one of seven categories.
 
 ## Setup
 
-From the project directory, create a virtual environment and install the Python dependencies:
+From the project directory, create a virtual environment and install Python dependencies:
 
 ```bash
 python3 -m venv .venv
@@ -16,41 +16,37 @@ python3 -m venv .venv
   tree-sitter-javascript tree-sitter-typescript
 ```
 
-Activate the environment with:
+Activate environment:
 
 ```bash
 source .venv/bin/activate
 ```
 
-After activation, use `python` instead of `.venv/bin/python` in the commands below.
+## Interactive mode
 
-## Interactive usage
-
-Run `sfvt.py` with the directory containing the JavaScript or TypeScript project:
+Run `sfvt.py` with the JavaScript or TypeScript project of choice:
 
 ```bash
-.venv/bin/python sfvt.py PATH_TO_PROJECT
+python sfvt.py PATH_TO_PROJECT
 ```
 
-The tool first asks for the application's page URL. It then scans the project and, for each `fetch()` call:
+The tool first asks for the application's page URL. Then it scans the project files, finds `fetch()` calls, and for each found call, it does the following:
 
-1. Prints the source file, line number, and enclosing function.
-2. Asks for values for unresolved variables or endpoint parameters.
-3. Asks for request options when the call contains an options argument.
-4. Sends the request and prints a JSON validation report.
+1. Prints the source file name, line number, and calling function.
+2. Asks user to input unresolved values.
+3. Asks user to input request options for applicable calls.
+4. Sends the request.
+5. Prints the result in the JSON report.
 
-To skip a call, enter an empty response when prompted.
+Calls that ask for an input are skipped if no input is given.
 
-The page URL can also be supplied on the command line:
+The page URL can also be passed through the command line:
 
 ```bash
-.venv/bin/python sfvt.py testbed/app \
-  --page-url http://localhost:8000
+python sfvt.py testbed/app --page-url http://localhost:8000
 ```
 
-For unresolved endpoint parameters, enter a value at the prompt. For example, `${id}` can be resolved by entering `42`.
-
-For fetch options, enter a JSON object. For example:
+Enter a JSON object for fetch options. Example:
 
 ```json
 { "method": "POST", "headers": { "X-Token": "abc" }, "credentials": "include" }
@@ -58,7 +54,7 @@ For fetch options, enter a JSON object. For example:
 
 ### CORS outcome report
 
-Every checked fetch prints a `CORS outcome` and includes the same classification in the JSON report under `cors_outcome`. The possible classifications are:
+Checked fetch calls print a `CORS outcome`. Below are the possible classifications:
 
 - **Pass**: the CORS policy allowed the cross-origin request.
 - **1 - Improper Client Configuration**: a `no-cors` request received an opaque response.
@@ -71,10 +67,10 @@ Every checked fetch prints a `CORS outcome` and includes the same classification
 
 ## Targeted usage
 
-To inspect and execute one fetch call, provide both its source file and line number:
+To inspect and execute one fetch call, pass in both its source file its line number:
 
 ```bash
-.venv/bin/python sfvt.py testbed/app \
+python sfvt.py testbed/app \
   --file app.js \
   --line 4 \
   --page-url http://localhost:8000
@@ -83,7 +79,7 @@ To inspect and execute one fetch call, provide both its source file and line num
 Use `--url` if the static analyzer cannot resolve the endpoint:
 
 ```bash
-.venv/bin/python sfvt.py testbed/app \
+python sfvt.py testbed/app \
   --file app.js \
   --line 4 \
   --page-url http://localhost:8000 \
@@ -93,7 +89,7 @@ Use `--url` if the static analyzer cannot resolve the endpoint:
 For a call with fetch options, save the options in a JSON file and pass it with `--options-file`:
 
 ```bash
-.venv/bin/python sfvt.py testbed/app \
+python sfvt.py testbed/app \
   --file app.js \
   --line 10 \
   --page-url http://localhost:8000 \
@@ -111,7 +107,7 @@ The options file must contain a JSON object, for example `options.json`:
 Add `--out` to either mode to also save the JSON report to a file:
 
 ```bash
-.venv/bin/python sfvt.py testbed/app \
+python sfvt.py testbed/app \
   --page-url http://localhost:8000 \
   --out report.json
 ```
@@ -121,13 +117,13 @@ Add `--out` to either mode to also save the JSON report to a file:
 Start the bundled test servers in one terminal:
 
 ```bash
-.venv/bin/python testbed/serve.py
+python testbed/serve.py
 ```
 
 Then run the tool in another terminal:
 
 ```bash
-.venv/bin/python sfvt.py testbed/app \
+python sfvt.py testbed/app \
   --page-url http://localhost:8000
 ```
 
@@ -136,7 +132,7 @@ The test application is available at `http://localhost:8000`, with APIs on ports
 ## Run tests
 
 ```bash
-.venv/bin/python -m unittest discover -s tests -v
+python -m unittest discover -s tests -v
 ```
 
 ## Reproduce the paper's results
@@ -146,14 +142,14 @@ The test application is available at `http://localhost:8000`, with APIs on ports
 `testbed/expected.json` has Chrome's results for the 13 calls in `testbed/app/app.js`. To compare it with SFVT, run the following:
 
 ```bash
-.venv/bin/python -m unittest discover -s tests -p test_testbed.py -v
+python -m unittest discover -s tests -p test_testbed.py -v
 ```
 
 To reproduce Chrome's initial set of results in `testbed/expected.json`, install Playwright and run the following:
 
 ```bash
-.venv/bin/python -m pip install playwright
-.venv/bin/python testbed/record_chrome.py
+python -m pip install playwright
+python testbed/record_chrome.py
 ```
 
 ### Open-source evaluation
