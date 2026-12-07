@@ -111,7 +111,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Extract fetch() calls from a JS/TS project.")
     parser.add_argument("directory", help="Directory of the JS/TS project to parse")
     parser.add_argument("--file", help="Project-relative source file, as shown in extraction output")
-    parser.add_argument("--line", type=int, help="Line numver of the fetch() call")
+    parser.add_argument("--line", type=int, help="Line number of the fetch() call")
     parser.add_argument("--page-url", help="HTTP(S) page URL - application's origin")
     parser.add_argument("--url", help="Endpoint override for unresolved endpoint expressions")
     parser.add_argument("--options-file", help="JSON file containing the selected request's fetch options")

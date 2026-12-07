@@ -1,7 +1,9 @@
-# Static fetch Validation Tool
+# Static Fetch Validation Tool
+
 ## Cordell Bonnieux, Paul Atwal, Aidan de Vaal
 
 # Description
+
 This project gives client-side developers a way to statically verify `fetch()` calls by analyzing CORS (Cross-Origin Resource Sharing) responses. CORS errors in client-side JS/TS applications are often ambiguous: they can affect the DOM in unexpected ways or produce vague, hard-to-diagnose console errors. To resolve this, the tool takes a source directory or file, statically identifies every `fetch()` call, and produces a report of CORS failures (valid calls are omitted). Each invalid response is classified into one of seven categories, described in CORS_outcomes.pdf.
 
 ## Setup
@@ -51,7 +53,7 @@ For unresolved endpoint parameters, enter a value at the prompt. For example, `$
 For fetch options, enter a JSON object. For example:
 
 ```json
-{"method": "POST", "headers": {"X-Token": "abc"}, "credentials": "include"}
+{ "method": "POST", "headers": { "X-Token": "abc" }, "credentials": "include" }
 ```
 
 ### CORS outcome report
@@ -101,7 +103,7 @@ For a call with fetch options, save the options in a JSON file and pass it with 
 The options file must contain a JSON object, for example `options.json`:
 
 ```json
-{"headers": {"X-Token": "abc"}}
+{ "headers": { "X-Token": "abc" } }
 ```
 
 ## Save the report
@@ -136,3 +138,32 @@ The test application is available at `http://localhost:8000`, with APIs on ports
 ```bash
 .venv/bin/python -m unittest discover -s tests -v
 ```
+
+## Reproduce the paper's results
+
+### Testbed
+
+`testbed/expected.json` has Chrome's results for the 13 calls in `testbed/app/app.js`. To compare it with SFVT, run the following:
+
+```bash
+.venv/bin/python -m unittest discover -s tests -p test_testbed.py -v
+```
+
+To reproduce Chrome's initial set of results in `testbed/expected.json`, install Playwright and run the following:
+
+```bash
+.venv/bin/python -m pip install playwright
+.venv/bin/python testbed/record_chrome.py
+```
+
+### Open-source evaluation
+
+`tests/Test Repos.json` lists the 10 open-source repositories and the exact commit used. `tests/GitHub_Repo_Puller.py` is what searched GitHub and chose the set (seed 20261122). However, GitHub search results can change over time. So it is not guaranteed that a new run would produce the exact same set of repositories.
+
+The `fetch()` calls found by the extractor are listed in `results/reports/static`. To make one of these files, run the following:
+
+```bash
+.venv/bin/python -m scripts.fetch_extractor PATH_TO_PROJECT --out report.json
+```
+
+The four calls made to real servers are documented in the files under `results/reports/live`.
