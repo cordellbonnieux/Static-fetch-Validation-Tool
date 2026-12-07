@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from checkCORS import prompt_for_endpoint, prompt_for_options
+from sfvt import prompt_for_endpoint, prompt_for_options
 from scripts import FetchLog, FetchResult, FetchValidator
 
 

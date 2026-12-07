@@ -6,9 +6,9 @@ Pipeline: parse (tree-sitter) -> index defs/imports/exports/consts
           -> resolve each fetch() endpoint expression to a string.
 
     pip install tree-sitter tree-sitter-javascript tree-sitter-typescript networkx python-dotenv
-    python fetch_graph.py ./my-app                          # every fetch() in the project
-    python fetch_graph.py ./my-app --entry src/index.ts     # only fetch()es reachable from it
-    python fetch_graph.py ./my-app --alias "@/=src/"        # tsconfig-style path alias
+    python -m scripts.fetch_extractor ./my-app                          # every fetch() in the project
+    python -m scripts.fetch_extractor ./my-app --entry src/index.ts     # only fetch()es reachable from it
+    python -m scripts.fetch_extractor ./my-app --alias "@/=src/"        # tsconfig-style path alias
 """
 from __future__ import annotations
 
